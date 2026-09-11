@@ -1,0 +1,542 @@
+/* Course badge — the existing StudentDashStyle.css only defines
+   badge-internship / badge-job / badge-training, this adds the missing one
+   so company-posted Courses can appear in the Recommended row too. */
+.badge-course {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+/* Category page (Jobs / Internships / Courses) — a wrapping grid instead
+   of the horizontal scroll row, since this is meant to show everything. */
+.sopp-page-header {
+  margin-bottom: 20px;
+}
+
+.sopp-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.sopp-grid .opportunity-card {
+  flex: 0 0 260px;
+}
+
+.sopp-empty {
+  color: #68798a;
+  font-size: 14px;
+}
+
+/* Detail / Apply modal chrome */
+.sopp-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 25, 40, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.sopp-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px;
+  width: 100%;
+  max-width: 520px;
+  max-height: 88vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(20, 40, 60, 0.25);
+}
+
+.sopp-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  border: none;
+  background: none;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  color: #68798a;
+}
+
+.sopp-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.sopp-status-open,
+.sopp-status-closed {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+.sopp-status-open {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.sopp-status-closed {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.sopp-title {
+  margin: 4px 0 2px;
+  font-size: 20px;
+  color: #17324d;
+}
+
+.sopp-company {
+  margin: 0 0 18px;
+  font-size: 14px;
+  color: #68798a;
+}
+
+.sopp-detail-list {
+  border-top: 1px solid #e5ebf2;
+  margin-bottom: 20px;
+}
+
+.sopp-detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e5ebf2;
+  font-size: 13px;
+}
+
+.sopp-detail-label {
+  color: #68798a;
+  flex: 0 0 40%;
+}
+
+.sopp-detail-value {
+  color: #17324d;
+  font-weight: 500;
+  text-align: right;
+}
+
+.sopp-heading h2 {
+  margin: 0 0 4px;
+  font-size: 19px;
+  color: #17324d;
+}
+
+.sopp-heading p {
+  margin: 0 0 18px;
+  font-size: 13px;
+  color: #68798a;
+}
+
+.sopp-warning {
+  background: #fef9c3;
+  color: #a16207;
+  font-size: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.sopp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.sopp-field label {
+  display: block;
+  font-size: 12px;
+  color: #4b5563;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.sopp-field input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #d8e2ec;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #17324d;
+  box-sizing: border-box;
+}
+
+.sopp-field input:disabled {
+  background: #f4f7fb;
+}
+
+.sopp-error {
+  background: #fee2e2;
+  color: #dc2626;
+  font-size: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-top: 12px;
+  white-space: pre-line;
+}
+
+.sopp-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.sopp-btn-secondary,
+.sopp-btn-primary {
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sopp-btn-secondary {
+  background: #fff;
+  border: 1px solid #d8e2ec;
+  color: #4b5563;
+}
+
+.sopp-btn-primary {
+  background: #6c5ce7;
+  border: 1px solid #6c5ce7;
+  color: #fff;
+}
+
+.sopp-btn-primary:disabled {
+  background: #c9c3f5;
+  border-color: #c9c3f5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .sopp-card { padding: 22px; }
+  .sopp-grid .opportunity-card { flex: 1 1 100%; }
+}
+
+/* --- My Applications status pills (ApplicationCard.jsx) --- */
+.app-status {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.app-status-pending { background: #fef9c3; color: #a16207; }
+.app-status-approved { background: #dbeafe; color: #2563eb; }
+.app-status-rejected { background: #fee2e2; color: #dc2626; }
+.app-status-hired { background: #dcfce7; color: #16a34a; }
+.app-status-fired { background: #f1f5f9; color: #64748b; }
+
+/* --- Suggested Courses section subtext --- */
+.sopp-section-subtext {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #68798a;
+}
+
+/* --- Assessment modal (AssessmentModal.jsx) --- */
+.sopp-assessment-card {
+  max-width: 640px;
+}
+
+.assess-timer {
+  position: sticky;
+  top: 0;
+  display: inline-block;
+  background: #ede9fe;
+  color: #6c5ce7;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+
+.assess-timer-low {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.assess-quiz-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.assess-quiz-item {
+  border-bottom: 1px solid #e5ebf2;
+  padding-bottom: 14px;
+}
+
+.assess-quiz-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #17324d;
+  margin: 0 0 10px;
+}
+
+.assess-quiz-skill {
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #6c5ce7;
+  background: #ede9fe;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.assess-quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.assess-quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #4b5563;
+  cursor: pointer;
+}
+
+.assess-result-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.assess-result-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 120px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.assess-result-skill {
+  color: #17324d;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.assess-result-bar-wrap {
+  background: #f1f5f9;
+  border-radius: 999px;
+  height: 8px;
+  overflow: hidden;
+  display: block;
+}
+
+.assess-result-bar {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.assess-result-bar-pass { background: #16a34a; }
+.assess-result-bar-fail { background: #dc2626; }
+
+.assess-result-percent {
+  color: #68798a;
+  text-align: right;
+}
+
+.casm-quiz-source {
+  font-size: 13px;
+  font-weight: 500;
+  color: #68798a;
+}
+
+/* --- Verified skill scores preview shown inside ApplyModal.jsx --- */
+.sopp-skill-scores {
+  background: #f4f7fb;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.sopp-skill-scores-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #17324d;
+  margin-bottom: 8px;
+}
+
+.sopp-skill-scores-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sopp-skill-score-chip {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  text-transform: capitalize;
+}
+
+.sopp-skill-score-pass {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.sopp-skill-score-fail {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* --- Company-wise Skill Assessment browser (CompanyAssessments.jsx) --- */
+
+.casm-company-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.casm-company-card {
+  background: #ffffff;
+  border: 1px solid #e5ebf2;
+  border-radius: 14px;
+  padding: 20px 22px;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(20, 40, 60, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.casm-company-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(20, 40, 60, 0.1);
+}
+
+.casm-company-card h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #17324d;
+}
+
+.casm-company-sub {
+  margin: 0 0 14px;
+  font-size: 12px;
+  color: #68798a;
+}
+
+.casm-count-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Counters — kept dark, bold text on a light chip so they stay readable
+   at a glance, rather than a low-contrast muted tone. */
+.casm-count-chip {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.casm-count-job {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.casm-count-internship {
+  background: #ede9fe;
+  color: #6c5ce7;
+}
+
+.casm-count-course {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.casm-skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.casm-skill-card {
+  background: #ffffff;
+  border: 1px solid #e5ebf2;
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: 0 5px 20px rgba(20, 40, 60, 0.06);
+}
+
+.casm-skill-card h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #17324d;
+  text-transform: capitalize;
+}
+
+.casm-skill-sub {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: #68798a;
+}
+
+.casm-skill-score {
+  margin: 0 0 14px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.casm-skill-score-pass {
+  color: #15803d;
+}
+
+.casm-skill-score-fail {
+  color: #b91c1c;
+}
+
+.casm-start-btn {
+  width: 100%;
+  padding: 9px;
+  border: none;
+  border-radius: 8px;
+  background: #123b63;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.casm-start-btn:hover {
+  background: #1e5a8a;
+}
+
+@media (max-width: 600px) {
+  .casm-company-grid,
+  .casm-skill-grid {
+    grid-template-columns: 1fr;
+  }
+}

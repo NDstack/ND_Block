@@ -1,0 +1,440 @@
+.academician-page {
+  width: 100%;
+  min-height: 100%;
+}
+
+.academician-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.academician-page-header h1 {
+  margin: 0;
+  color: #123456;
+}
+
+.academician-page-header button {
+  background: #123456;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.academician-empty {
+  background: white;
+  border-radius: 14px;
+  padding: 60px 30px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.academician-empty h2 {
+  margin-bottom: 10px;
+  color: #123456;
+}
+
+.academician-empty p {
+  color: #718096;
+}
+.academician-dashboard {
+  width: 100%;
+  min-height: calc(100vh - 70px);
+  padding: 45px 55px;
+  box-sizing: border-box;
+  background: #f4f7fb;
+}
+
+.academic-home-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 40px 45px;
+  margin-bottom: 25px;
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
+  border: 1px solid #dbe3f0;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+}
+
+.academic-home-text {
+  flex: 1;
+}
+
+.academic-home-text h1 {
+  margin: 0 0 10px;
+  color: #17324d;
+  font-size: 30px;
+}
+
+.academic-home-text p {
+  margin: 0 0 22px;
+  color: #64748b;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.academic-profile-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 11px 20px;
+  background: #6c5ce7;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.academic-profile-btn:hover {
+  opacity: 0.9;
+}
+
+.academic-banner-box {
+  width: 210px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed #b8c3d6;
+  border-radius: 14px;
+  color: #64748b;
+  background: white;
+}
+
+.academic-feature-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.academic-feature-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px 22px;
+  background: white;
+  border: 1px solid #e1e7ef;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease;
+}
+
+.academic-feature-card:hover {
+  transform: translateY(-3px);
+}
+
+.academic-feature-card h3 {
+  margin: 0 0 5px;
+  color: #17324d;
+  font-size: 17px;
+}
+
+.academic-feature-card p {
+  margin: 0;
+  color: #718096;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.academic-feature-icon {
+  min-width: 46px;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 21px;
+}
+
+.training-icon {
+  background: #eeeaff;
+}
+
+.workshop-icon {
+  background: #e8f8ef;
+}
+
+.research-icon {
+  background: #e8f1ff;
+}
+
+.collaboration-icon {
+  background: #fff2df;
+}
+
+.academic-content-section {
+  margin-top: 20px;
+}
+
+.academic-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.academic-section-header h2 {
+  margin: 0;
+  color: #17324d;
+  font-size: 22px;
+}
+
+.academic-section-header button {
+  border: none;
+  padding: 8px 15px;
+  border-radius: 7px;
+  background: #17324d;
+  color: white;
+  cursor: pointer;
+}
+
+.academic-empty-card {
+  background: white;
+  border: 1px solid #e1e7ef;
+  border-radius: 14px;
+  padding: 25px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.04);
+}
+
+.academic-empty-card h3 {
+  margin-top: 0;
+  color: #17324d;
+}
+
+.academic-empty-card p {
+  color: #718096;
+}
+
+@media (max-width: 1100px) {
+  .academic-feature-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .academician-dashboard {
+    padding: 30px;
+  }
+
+  .academic-home-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .academic-banner-box {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .academician-dashboard {
+    padding: 20px;
+  }
+
+  .academic-feature-row {
+    grid-template-columns: 1fr;
+  }
+
+  .academic-home-banner {
+    padding: 28px;
+  }
+}
+
+/* Home actions */
+
+.academic-home-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.academic-profile-btn-alt {
+  background: #17324d;
+}
+
+/* Default icon background for category cards (unless overridden) */
+
+.academic-feature-icon {
+  background: #eef2ff;
+}
+
+/* Opportunity grid (Faculty Internships / Training / FDP / Consultancy / Research / Workshops) */
+
+.academic-opportunity-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.academic-opportunity-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: white;
+  border: 1px solid #e1e7ef;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.04);
+}
+
+.academic-opportunity-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.academic-opportunity-type {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6c5ce7;
+  background: #eeeaff;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.academic-opportunity-status {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.academic-opportunity-status.active {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.academic-opportunity-status.expired {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.academic-opportunity-card h3 {
+  margin: 2px 0 0;
+  color: #17324d;
+  font-size: 17px;
+}
+
+.academic-opportunity-company {
+  margin: 0;
+  color: #6c5ce7;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.academic-opportunity-desc {
+  margin: 0;
+  color: #718096;
+  font-size: 13px;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.academic-opportunity-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.academic-apply-btn {
+  margin-top: 6px;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  background: #6c5ce7;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.academic-apply-btn:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.academic-apply-btn:disabled {
+  background: #cbd5e1;
+  cursor: not-allowed;
+}
+
+/* My Applications table */
+
+.academic-applications-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.academic-applications-table th {
+  text-align: left;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #9aa9ba;
+  padding: 14px 20px;
+  border-bottom: 1px solid #eef2f7;
+}
+
+.academic-applications-table td {
+  padding: 14px 20px;
+  font-size: 13px;
+  color: #17324d;
+  border-bottom: 1px solid #f4f7fb;
+}
+
+.academic-status-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.academic-status-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.academic-status-approved {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.academic-status-rejected {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.academic-status-hired {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+@media (max-width: 1100px) {
+  .academic-opportunity-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .academic-opportunity-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .academic-applications-table {
+    display: block;
+    overflow-x: auto;
+  }
+}

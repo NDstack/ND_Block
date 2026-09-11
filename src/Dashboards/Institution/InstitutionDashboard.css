@@ -1,0 +1,353 @@
+.institution-portal {
+  display: flex;
+  min-height: calc(100vh - 70px);
+  background: #f4f7fb;
+}
+
+.institution-sidebar {
+  width: 72px;
+  flex: 0 0 72px;
+  background: #123b63;
+  color: #fff;
+  padding: 18px 10px;
+  box-sizing: border-box;
+  transition: width 0.2s ease, flex-basis 0.2s ease;
+  position: relative;
+}
+
+.sidebar-expanded .institution-sidebar {
+  width: 245px;
+  flex-basis: 245px;
+}
+
+.institution-sidebar-toggle {
+  position: absolute;
+  right: -12px;
+  top: 18px;
+  border: 0;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  background: #fff;
+  color: #123b63;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+}
+
+.institution-sidebar-title {
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.3px;
+  padding: 12px 8px 22px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.institution-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 12px;
+  margin: 5px 0;
+  border-radius: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.85);
+  transition: background 0.15s ease;
+}
+
+.institution-sidebar-link:hover,
+.institution-sidebar-link.active {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.institution-main {
+  flex: 1;
+  padding: 38px 42px;
+  min-width: 0;
+}
+
+.institution-banner {
+  background: linear-gradient(135deg, #123b63, #1e5a8a);
+  color: #fff;
+  border-radius: 18px;
+  padding: 34px 38px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 10px 30px rgba(18, 59, 99, 0.18);
+}
+
+.institution-banner h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.institution-banner p {
+  margin: 0;
+  max-width: 800px;
+  color: #e7eef5;
+  line-height: 1.55;
+  font-size: 14.5px;
+}
+
+.institution-status {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 10px 16px;
+  border-radius: 9px;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.institution-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(120px, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.institution-stat-card {
+  background: #fff;
+  border: 1px solid #e5ebf2;
+  border-left: 4px solid #1e5a8a;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 4px 16px rgba(23, 50, 77, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.institution-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(23, 50, 77, 0.1);
+}
+
+.institution-stat-label {
+  font-size: 12.5px;
+  color: #68798a;
+  font-weight: 600;
+}
+
+.institution-stat-number {
+  font-size: 26px;
+  font-weight: 800;
+  color: #17324d;
+  margin-top: 8px;
+}
+
+.institution-content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.institution-panel {
+  background: #fff;
+  border: 1px solid #e5ebf2;
+  border-radius: 15px;
+  padding: 24px;
+  box-shadow: 0 4px 16px rgba(23, 50, 77, 0.05);
+  margin-bottom: 22px;
+}
+
+.institution-panel-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+
+.institution-panel-header h2,
+.institution-panel-header h3 {
+  margin: 0 0 6px;
+  color: #17324d;
+}
+
+.institution-panel-header p {
+  margin: 0;
+  color: #68798a;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.institution-panel-header.compact {
+  margin-top: 25px;
+}
+
+.institution-primary-btn,
+.institution-secondary-btn {
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.institution-primary-btn {
+  background: #0d9488;
+  color: #fff;
+  margin-top: 18px;
+}
+
+.institution-primary-btn:hover {
+  background: #0b7c72;
+}
+
+.institution-secondary-btn {
+  background: #eef2f7;
+  color: #17324d;
+}
+
+.institution-secondary-btn:hover {
+  background: #e2e9f2;
+}
+
+.institution-file-name,
+.institution-preview-count {
+  color: #4b6074;
+  font-size: 13px;
+}
+
+.institution-message {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.institution-message.success {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.institution-message.error {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.institution-errors {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 10px;
+}
+
+.institution-table-wrap {
+  overflow: auto;
+}
+
+.institution-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.institution-table th,
+.institution-table td {
+  padding: 12px 10px;
+  text-align: left;
+  border-bottom: 1px solid #edf1f5;
+  white-space: nowrap;
+}
+
+.institution-table th {
+  color: #68798a;
+  font-weight: 700;
+  background: #f8fafc;
+}
+
+.institution-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.table-empty {
+  text-align: center !important;
+  color: #8996a3;
+  padding: 25px !important;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #eef2f7;
+  color: #526274;
+}
+
+.status-approved { background: #dcfce7; color: #166534; }
+.status-pending { background: #fef3c7; color: #92400e; }
+.status-hired { background: #dcfce7; color: #166534; }
+.status-rejected { background: #fee2e2; color: #991b1b; }
+
+.institution-analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.institution-metric {
+  background: #fff;
+  border: 1px solid #e5ebf2;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 4px 16px rgba(23, 50, 77, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.institution-metric span {
+  font-size: 13px;
+  color: #68798a;
+}
+
+.institution-metric strong {
+  font-size: 24px;
+  color: #17324d;
+}
+
+@media (max-width: 1100px) {
+  .institution-stat-grid { grid-template-columns: repeat(3, 1fr); }
+  .institution-content-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+  .institution-main { padding: 20px; }
+  .institution-stat-grid,
+  .institution-analytics-grid { grid-template-columns: 1fr 1fr; }
+  .institution-banner { flex-direction: column; align-items: flex-start; }
+  .sidebar-expanded .institution-sidebar { width: 190px; flex-basis: 190px; }
+}
+
+.institution-detail-row td {
+  background: #f8fafc;
+  padding: 16px 18px;
+}
+
+.institution-detail-box {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  color: #334155;
+  line-height: 1.6;
+}
+
+.institution-detail-box strong {
+  color: #17324d;
+  margin-right: 4px;
+}

@@ -1,0 +1,238 @@
+.co-profile {
+  width: 100%;
+  min-height: calc(100vh - 70px);
+  padding: 45px 55px;
+  box-sizing: border-box;
+  background: #f4f7fb;
+}
+
+.co-profile-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.co-profile-header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #17324d;
+}
+
+.co-back-btn {
+  padding: 9px 16px;
+  background: #ffffff;
+  color: #123b63;
+  border: 1px solid #d8e2ec;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.co-back-btn:hover {
+  background: #f3f7fb;
+  border-color: #b9cadb;
+}
+
+/* Summary (read-only data) */
+
+.co-profile-summary {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+
+  background: #ffffff;
+  border: 1px solid #e5ebf2;
+  border-radius: 16px;
+  padding: 24px 28px;
+  margin-bottom: 30px;
+
+  box-shadow: 0 5px 20px rgba(20, 40, 60, 0.06);
+}
+
+.co-summary-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.co-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.co-avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: 20px;
+  background: #eef2f7;
+  border: 2px solid #d8e2ec;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.co-avatar svg {
+  width: 42px;
+  height: 42px;
+}
+
+.co-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.co-avatar-add-btn {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background: #123b63;
+  color: #ffffff;
+  font-size: 16px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s ease;
+}
+
+.co-avatar-add-btn:hover {
+  background: #1e5a8a;
+}
+
+.co-avatar-add-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.co-summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.co-summary-label {
+  font-size: 13px;
+  color: #68798a;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.co-summary-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: #17324d;
+}
+
+/* Edit form */
+
+.co-profile-edit-form {
+  background: #ffffff;
+  border: 1px solid #e5ebf2;
+  border-radius: 16px;
+  padding: 28px 32px;
+  box-shadow: 0 5px 20px rgba(20, 40, 60, 0.06);
+}
+
+.co-profile-edit-form h2 {
+  margin: 0 0 22px;
+  font-size: 20px;
+  color: #17324d;
+}
+
+.co-profile-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px 24px;
+  margin-bottom: 24px;
+}
+
+.co-profile-form-grid .co-full-width {
+  grid-column: 1 / -1;
+}
+
+.co-form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.co-form-group label {
+  margin-bottom: 7px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.co-form-group input,
+.co-form-group select,
+.co-form-group textarea {
+  padding: 11px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  font-size: 14px;
+  color: #1f2937;
+  outline: none;
+  transition: all 0.2s ease;
+  background-color: #d8e2ec;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.co-form-group textarea {
+  resize: vertical;
+}
+
+.co-form-group input:focus,
+.co-form-group select:focus,
+.co-form-group textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(241, 242, 244, 0.1);
+}
+
+.co-field-hint {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.co-profile-save-btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 7px;
+  background: #123b63;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.co-profile-save-btn:hover {
+  background: #1e5a8a;
+}
+
+@media (max-width: 900px) {
+  .co-profile { padding: 35px 30px; }
+  .co-profile-summary { flex-direction: column; align-items: flex-start; }
+  .co-summary-grid { grid-template-columns: repeat(2, 1fr); width: 100%; }
+  .co-profile-form-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .co-profile { padding: 20px 15px; }
+  .co-profile-summary { padding: 20px; }
+  .co-summary-grid { grid-template-columns: 1fr; }
+}

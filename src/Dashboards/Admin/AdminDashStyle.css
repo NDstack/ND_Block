@@ -1,0 +1,295 @@
+.admin-dashboard {
+  width: 100%;
+  min-height: calc(100vh - 70px);
+
+  padding: 45px 55px;
+
+  box-sizing: border-box;
+
+  background: #f4f7fb;
+}
+
+
+/* ==========================================
+   WELCOME SECTION
+   ========================================== */
+
+.admin-welcome {
+  position: relative;
+
+  overflow: hidden;
+
+  background: linear-gradient(135deg, #123b63, #1e5a8a);
+
+  color: white;
+
+  border-radius: 18px;
+
+  padding: 38px 42px;
+
+  margin-bottom: 35px;
+
+  box-shadow: 0 10px 30px rgba(18, 59, 99, 0.18);
+}
+
+
+.admin-welcome::after {
+  content: "";
+
+  position: absolute;
+
+  width: 220px;
+  height: 220px;
+
+  right: -70px;
+  top: -90px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.08);
+}
+
+
+.admin-welcome::before {
+  content: "";
+
+  position: absolute;
+
+  width: 140px;
+  height: 140px;
+
+  right: 100px;
+  bottom: -90px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.05);
+}
+
+
+.admin-welcome h1 {
+  position: relative;
+
+  z-index: 1;
+
+  margin: 0 0 10px;
+
+  font-size: 32px;
+
+  font-weight: 700;
+
+  letter-spacing: -0.5px;
+}
+
+
+.admin-welcome p {
+  position: relative;
+
+  z-index: 1;
+
+  margin: 0;
+
+  font-size: 16px;
+
+  line-height: 1.6;
+
+  color: rgba(255, 255, 255, 0.82);
+}
+
+
+/* ==========================================
+   DASHBOARD CARDS
+   ========================================== */
+
+.admin-cards {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 25px;
+}
+
+
+.admin-card {
+  position: relative;
+
+  background: #ffffff;
+
+  border: 1px solid #e5ebf2;
+
+  border-radius: 16px;
+
+  padding: 28px;
+
+  min-height: 190px;
+
+  box-sizing: border-box;
+
+  box-shadow: 0 5px 20px rgba(20, 40, 60, 0.06);
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: space-between;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+
+.admin-card::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+
+  top: 25px;
+
+  width: 4px;
+
+  height: 45px;
+
+  background: #1e5a8a;
+
+  border-radius: 0 4px 4px 0;
+}
+
+
+.admin-card:hover {
+  transform: translateY(-5px);
+
+  border-color: #cbd9e7;
+
+  box-shadow: 0 12px 30px rgba(20, 40, 60, 0.11);
+}
+
+
+/* ==========================================
+   CARD CONTENT
+   ========================================== */
+
+.admin-card h2 {
+  margin: 0 0 10px;
+
+  color: #17324d;
+
+  font-size: 21px;
+
+  font-weight: 650;
+}
+
+
+.admin-card p {
+  margin: 0 0 22px;
+
+  color: #68798a;
+
+  font-size: 15px;
+
+  line-height: 1.6;
+}
+
+
+/* ==========================================
+   BUTTON
+   ========================================== */
+
+.admin-card button {
+  width: fit-content;
+
+  padding: 10px 20px;
+
+  background: #123b63;
+
+  color: white;
+
+  border: none;
+
+  border-radius: 7px;
+
+  cursor: pointer;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.admin-card button:hover {
+  background: #1e5a8a;
+
+  transform: translateY(-1px);
+
+  box-shadow: 0 5px 12px rgba(18, 59, 99, 0.2);
+}
+
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 900px) {
+
+  .admin-dashboard {
+    padding: 35px 30px;
+  }
+
+}
+
+
+@media (max-width: 768px) {
+
+  .admin-dashboard {
+    padding: 25px 20px;
+  }
+
+
+  .admin-welcome {
+    padding: 30px 25px;
+
+    border-radius: 14px;
+  }
+
+
+  .admin-welcome h1 {
+    font-size: 27px;
+  }
+
+
+  .admin-cards {
+    grid-template-columns: 1fr;
+
+    gap: 20px;
+  }
+
+}
+
+
+@media (max-width: 480px) {
+
+  .admin-dashboard {
+    padding: 20px 15px;
+  }
+
+
+  .admin-welcome {
+    padding: 25px 20px;
+  }
+
+
+  .admin-welcome h1 {
+    font-size: 24px;
+  }
+
+}
+.admin-institution-panel{margin-top:28px;background:#fff;border:1px solid #e5ebf2;border-radius:15px;padding:24px;box-shadow:0 4px 16px rgba(23,50,77,.08)}
+.admin-institution-heading{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:18px}.admin-institution-heading h2{margin:0 0 6px;color:#17324d}.admin-institution-heading p{margin:0;color:#68798a;font-size:13px}.admin-institution-heading strong{background:#fef3c7;color:#92400e;border-radius:999px;padding:7px 11px;font-size:12px}.admin-institution-table-wrap{overflow:auto}.admin-institution-table{width:100%;border-collapse:collapse;font-size:13px}.admin-institution-table th,.admin-institution-table td{padding:11px;border-bottom:1px solid #edf1f5;text-align:left;white-space:nowrap}.admin-institution-table th{background:#f8fafc;color:#68798a}.admin-approve-btn,.admin-reject-btn{border:0;border-radius:7px;padding:7px 11px;font-weight:700;cursor:pointer}.admin-approve-btn{background:#dcfce7;color:#166534}.admin-reject-btn{background:#fee2e2;color:#991b1b}

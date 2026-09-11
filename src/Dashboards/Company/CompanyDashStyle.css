@@ -1,0 +1,499 @@
+/* POST OPPORTUNITY WIZARD */
+
+.wizard-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 41, 66, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+
+.wizard-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 32px;
+  width: 100%;
+  max-width: 560px;
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(20, 40, 60, 0.25);
+}
+
+.wizard-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: #f4f7fb;
+  color: #68798a;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.wizard-close:hover {
+  background: #eef2f7;
+}
+
+.detail-id-badge {
+  display: inline-block;
+  font-family: monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: #17324d;
+  background: #eef2f7;
+  padding: 3px 8px;
+  border-radius: 6px;
+  margin-right: 8px;
+}
+
+.wizard-heading h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  color: #17324d;
+}
+
+.wizard-heading p {
+  margin: 0 0 20px;
+  font-size: 14px;
+  color: #68798a;
+}
+
+.wizard-type-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.wizard-type-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 18px;
+  border: 1px solid #e5ebf2;
+  border-radius: 12px;
+  background: #f8fafc;
+  cursor: pointer;
+  text-align: left;
+}
+
+.wizard-type-card:hover {
+  border-color: #0d9488;
+  background: #f0fdfa;
+}
+
+.wizard-type-icon {
+  font-size: 22px;
+}
+
+.wizard-type-label {
+  font-size: 15px;
+  font-weight: 700;
+  color: #17324d;
+}
+
+.wizard-type-blurb {
+  font-size: 12px;
+  color: #68798a;
+}
+
+.wizard-progress {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0d9488;
+  margin-bottom: 8px;
+}
+
+.wizard-progress-count {
+  color: #68798a;
+  font-weight: 500;
+}
+
+.wizard-progress-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: #eef2f7;
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+
+.wizard-progress-fill {
+  height: 100%;
+  background: #0d9488;
+  transition: width 0.2s ease;
+}
+
+.wizard-field input,
+.wizard-field select,
+.wizard-field textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.wizard-field textarea {
+  resize: vertical;
+}
+
+.wizard-error {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #b91c1c;
+}
+
+.wizard-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.wizard-btn-primary,
+.wizard-btn-secondary {
+  padding: 11px 22px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+
+.wizard-btn-primary {
+  background: #0d9488;
+  color: #ffffff;
+  margin-left: auto;
+}
+
+.wizard-btn-primary:hover {
+  background: #0b7d73;
+}
+
+.wizard-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.wizard-btn-secondary {
+  background: #f4f7fb;
+  color: #4b5563;
+}
+
+.wizard-btn-secondary:hover {
+  background: #eef2f7;
+}
+
+.wizard-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.wizard-review-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f4f7fb;
+  font-size: 13px;
+}
+
+.wizard-review-label {
+  color: #68798a;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.wizard-review-value {
+  color: #17324d;
+  text-align: right;
+  word-break: break-word;
+}
+
+@media (max-width: 600px) {
+  .wizard-type-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Skills chip input (PostOpportunityWizard "skills" field type) --- */
+.skills-input input[type="text"] {
+  width: 100%;
+}
+
+.skills-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ede9fe;
+  color: #6c5ce7;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 8px 5px 12px;
+  border-radius: 999px;
+}
+
+.skill-chip button {
+  border: none;
+  background: none;
+  color: #6c5ce7;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
+.field-hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+/* --- Assessment builder step (AssessmentBuilder.jsx) --- */
+.assess-percent-label {
+  display: block;
+  font-size: 13px;
+  color: #4b5563;
+  margin-bottom: 6px;
+}
+
+.assess-question-list {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.assess-question-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #f4f7fb;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: #17324d;
+}
+
+.assess-remove-btn {
+  border: none;
+  background: none;
+  color: #dc2626;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.assess-draft {
+  border: 1px dashed #d8e2ec;
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+
+.assess-question-input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #d8e2ec;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 10px;
+  box-sizing: border-box;
+}
+
+.assess-option-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.assess-option-input {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid #d8e2ec;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.assess-add-btn {
+  margin-top: 4px;
+  padding: 8px 14px;
+  border: 1px solid #6c5ce7;
+  background: #fff;
+  color: #6c5ce7;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.assess-full-note {
+  font-size: 12px;
+  color: #68798a;
+  margin-bottom: 10px;
+}
+
+.assess-review-list {
+  margin-top: 14px;
+}
+
+/* --- "Already assessed" reuse banner (AssessmentBuilder.jsx) --- */
+.assess-bank-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  font-size: 12.5px;
+  color: #115e59;
+}
+
+.assess-bank-reload-btn {
+  flex-shrink: 0;
+  border: 1px solid #0d9488;
+  background: #fff;
+  color: #0d9488;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.assess-bank-reload-btn:hover {
+  background: #f0fdfa;
+}
+
+/* --- Skill Assessments quick-access modal (AssessmentBank.jsx) --- */
+.assessment-bank-card {
+  max-width: 780px;
+}
+
+.assessment-bank-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 20px;
+}
+
+.assessment-bank-list {
+  border-right: 1px solid #eef2f7;
+  padding-right: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.assessment-bank-add {
+  display: flex;
+  gap: 6px;
+}
+
+.assessment-bank-add input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+.assessment-bank-skills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 380px;
+  overflow-y: auto;
+}
+
+.assessment-bank-skill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.assessment-bank-skill:hover {
+  background: #f4f7fb;
+}
+
+.assessment-bank-skill.active {
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+}
+
+.assessment-bank-skill-name {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #17324d;
+  text-transform: capitalize;
+}
+
+.assessment-bank-skill-meta {
+  display: block;
+  font-size: 11.5px;
+  color: #68798a;
+  margin-top: 2px;
+}
+
+.assessment-bank-editor {
+  min-width: 0;
+}
+
+.assessment-bank-editor-title {
+  margin: 0 0 14px;
+  font-size: 16px;
+  color: #17324d;
+  text-transform: capitalize;
+}
+
+@media (max-width: 640px) {
+  .assessment-bank-layout {
+    grid-template-columns: 1fr;
+  }
+  .assessment-bank-list {
+    border-right: none;
+    border-bottom: 1px solid #eef2f7;
+    padding-right: 0;
+    padding-bottom: 16px;
+  }
+}
