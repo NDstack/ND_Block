@@ -12,9 +12,7 @@ function initialsFromTitle(title) {
 export default function CourseCard({ course, index, onViewMore }) {
   return (
     <div className="course-card">
-      <span className="course-icon" style={{ background: COURSE_COLORS[index % COURSE_COLORS.length] }}>
-        {initialsFromTitle(course.title)}
-      </span>
+      
       {/* Course name exactly as the company entered it when posting. */}
       <h3>{course.title}</h3>
       <p className="course-subtitle">{course.title}</p>

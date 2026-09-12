@@ -44,7 +44,6 @@ export default function StudentDashboard({ studentData, view, onViewChange }) {
   const recommendedRowRef = useRef(null);
   const coursesRowRef = useRef(null);
 
-  // Live Firebase data for the whole opportunity feature.
   const [opportunities, setOpportunities] = useState([]);
   const [studentApplications, setStudentApplications] = useState([]);
   const [assessmentAttempts, setAssessmentAttempts] = useState({});
@@ -78,10 +77,6 @@ export default function StudentDashboard({ studentData, view, onViewChange }) {
     [studentApplications]
   );
 
-  // Whichever of the opportunity being applied to's required skills the
-  // student has already taken a company-skill assessment for with this
-  // same company — attached to the application so the company can see a
-  // verified score, not just the self-reported skills text field.
   const applySkillScores = useMemo(() => {
     if (!applyOpportunity) return {};
     const companyBank = companySkillAttempts[applyOpportunity.companyId] || {};
@@ -94,8 +89,6 @@ export default function StudentDashboard({ studentData, view, onViewChange }) {
   }, [applyOpportunity, companySkillAttempts]);
 
   const studentSkills = useMemo(() => {
-    // Skills are saved as a lowercase array from the Profile page; this
-    // just also accepts the older comma-string shape gracefully.
     const skills = studentData?.skills;
     if (Array.isArray(skills)) return skills;
     if (typeof skills === "string" && skills.length > 0) {
@@ -104,8 +97,6 @@ export default function StudentDashboard({ studentData, view, onViewChange }) {
     return [];
   }, [studentData]);
 
-  // Recommended for you: skill-matched Jobs, Internships and Courses,
-  // best match first (ties broken by newest posted).
   const recommendedOpportunities = useMemo(() => {
     const active = opportunities.filter((o) => !isExpired(o.deadline));
     return active
@@ -114,14 +105,11 @@ export default function StudentDashboard({ studentData, view, onViewChange }) {
       .slice(0, 8);
   }, [opportunities, studentSkills]);
 
-  // Certification Courses row: company-posted Courses only, newest first.
   const certificationCourses = useMemo(
     () => sortNewestFirst(opportunities.filter((o) => o.type === "course")).slice(0, 8),
     [opportunities]
   );
 
-  // Any skill a past assessment attempt fell short on, across every
-  // opportunity the student has tried — feeds the Suggested Courses row.
   const failedSkills = useMemo(() => {
     const set = new Set();
     Object.values(assessmentAttempts).forEach((attempt) => {
@@ -144,10 +132,6 @@ export default function StudentDashboard({ studentData, view, onViewChange }) {
   const openDetail = (opportunity) => setDetailOpportunity(opportunity);
   const closeDetail = () => setDetailOpportunity(null);
 
-  // "Apply" from the detail modal goes through one of three paths:
-  //  - already passed this opportunity's assessment (or it has none) -> Apply form
-  //  - failed it earlier today -> blocked until tomorrow
-  //  - otherwise, if it has questions configured -> take the assessment first
   const handleApplyClick = (opportunity) => {
     setDetailOpportunity(null);
     const attempt = assessmentAttempts[opportunity.id];
@@ -278,6 +262,36 @@ export default function StudentDashboard({ studentData, view, onViewChange }) {
     );
   }
 
+  if (view === "studentFinder") {
+    return (
+      <div className="placeholder-page">
+        <button className="placeholder-back" onClick={() => onViewChange("dashboard")}>
+          ← Back to Dashboard
+        </button>
+        <div className="placeholder-content">
+          <span className="placeholder-icon placeholder-icon-finder">🔍</span>
+          <h1>Student Finder</h1>
+          <p>This section is coming soon.</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (view === "innovationHub") {
+    return (
+      <div className="placeholder-page">
+        <button className="placeholder-back" onClick={() => onViewChange("dashboard")}>
+          ← Back to Dashboard
+        </button>
+        <div className="placeholder-content">
+          <span className="placeholder-icon placeholder-icon-hub">💡</span>
+          <h1>Innovation Challenge Hub</h1>
+          <p>This section is coming soon.</p>
+        </div>
+      </div>
+    );
+  }
+
   if (view === "jobs" || view === "internships" || view === "courses") {
     const typeId = view === "jobs" ? "job" : view === "internships" ? "internship" : "course";
     const label = view === "jobs" ? "Jobs" : view === "internships" ? "Internships" : "Courses";
@@ -301,6 +315,7 @@ export default function StudentDashboard({ studentData, view, onViewChange }) {
   return (
     <div className="student-dashboard">
       <section className="home-hero">
+        
         <div className="home-hero-text">
           <h1>
             Welcome <span className="accent">{firstName}!</span>
@@ -310,7 +325,6 @@ export default function StudentDashboard({ studentData, view, onViewChange }) {
             Go to Profile →
           </button>
         </div>
-        <div className="home-hero-illustration" />
       </section>
 
       <section className="feature-row">
@@ -344,6 +358,30 @@ export default function StudentDashboard({ studentData, view, onViewChange }) {
           <div>
             <h3>Recommended</h3>
             <p>Top jobs & internships for you</p>
+          </div>
+        </div>
+
+        <div
+          className="feature-card feature-card-highlight feature-card-finder"
+          onClick={() => onViewChange("studentFinder")}
+        >
+          <span className="feature-badge">New</span>
+          <span className="feature-icon icon-finder">🔍</span>
+          <div>
+            <h3>Student Finder</h3>
+            <p>Discover and connect with other students</p>
+          </div>
+        </div>
+
+        <div
+          className="feature-card feature-card-highlight feature-card-hub"
+          onClick={() => onViewChange("innovationHub")}
+        >
+          <span className="feature-badge">New</span>
+          <span className="feature-icon icon-hub">💡</span>
+          <div>
+            <h3>Innovation Challenge Hub</h3>
+            <p>Explore challenges and showcase your ideas</p>
           </div>
         </div>
       </section>

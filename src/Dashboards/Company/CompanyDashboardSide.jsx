@@ -1,34 +1,41 @@
 import { isExpired } from "./opportunityTypes";
-
-const ICONS = "/assets/company-icons";
+import {
+  IconQuickActions,
+  IconPostOpportunity,
+  IconCollaborations,
+  IconViewApplicants,
+  IconReports,
+  IconSkillAssessments,
+  IconDeadlines,
+} from "./companyIcons";
 
 export default function CompanyDashboardSide({ opportunities, openWizard, setView, formatDate, onOpenAssessments }) {
   return (
     <div className="company-content-side">
       <section className="panel">
         <div className="panel-title">
-          <img src={`${ICONS}/icon-quick-actions.png`} alt="" />
+          <IconQuickActions size={18} />
           <h2>Quick Actions</h2>
         </div>
         <div className="quick-actions-grid">
           <button className="quick-action-btn" onClick={() => openWizard()}>
-            <img src={`${ICONS}/stat-active-jobs.png`} alt="" />
+            <IconPostOpportunity size={18} />
             <span>Post Opportunity</span>
           </button>
           <button className="quick-action-btn">
-            <img src={`${ICONS}/stat-collaborations.png`} alt="" />
+            <IconCollaborations size={18} />
             <span>Manage Collaboration</span>
           </button>
           <button className="quick-action-btn">
-            <img src={`${ICONS}/stat-applications.png`} alt="" />
+            <IconViewApplicants size={18} />
             <span>View Applicants</span>
           </button>
           <button className="quick-action-btn">
-            <img src={`${ICONS}/icon-reports.png`} alt="" />
+            <IconReports size={18} />
             <span>View Reports</span>
           </button>
           <button className="quick-action-btn" onClick={onOpenAssessments}>
-            <img src={`${ICONS}/stat-shortlisted.png`} alt="" />
+            <IconSkillAssessments size={18} />
             <span>Skill Assessments</span>
           </button>
         </div>
@@ -37,7 +44,7 @@ export default function CompanyDashboardSide({ opportunities, openWizard, setVie
       <section className="panel">
         <div className="panel-header">
           <div className="panel-title">
-            <img src={`${ICONS}/icon-deadlines.png`} alt="" />
+            <IconDeadlines size={18} />
             <h2>Upcoming Deadlines</h2>
           </div>
           <span className="view-all-link" onClick={() => setView("myOpportunities")}>

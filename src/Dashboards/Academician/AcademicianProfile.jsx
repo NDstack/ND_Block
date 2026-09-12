@@ -97,6 +97,9 @@ export default function AcademicianProfile({
         <h1>My Profile</h1>
       </div>
 
+      {/* Gradient banner strip */}
+      <div className="academic-profile-banner" />
+
       {/* Profile Summary */}
       <section className="academic-profile-summary">
 

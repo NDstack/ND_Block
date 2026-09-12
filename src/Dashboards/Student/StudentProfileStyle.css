@@ -1,31 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --shb-navy: #101b34;
+  --shb-navy-2: #17324d;
+  --shb-blue: #2454ff;
+  --shb-blue-dark: #173bc7;
+  --shb-amber: #ffb13c;
+  --shb-teal: #16a394;
+  --shb-bg: #f5f7fb;
+  --shb-card: #ffffff;
+  --shb-border: #e3e8f0;
+  --shb-text: #16233b;
+  --shb-text-muted: #647089;
+  --shb-shadow: 0 12px 30px rgba(16, 27, 52, 0.08);
+  --shb-shadow-hover: 0 18px 36px rgba(16, 27, 52, 0.13);
+  --shb-radius-lg: 22px;
+  --shb-radius-md: 14px;
+  --shb-radius-sm: 9px;
+}
+
 .student-profile {
   width: 100%;
   min-height: calc(100vh - 70px);
-  padding: 45px 55px;
+  padding: 18px 55px 45px;
   box-sizing: border-box;
-  background: #f4f7fb;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fbff 52%, #edf7ff 100%);
+  font-family: 'Inter', sans-serif;
+  color: var(--shb-text);
+}
+
+.student-profile h1,
+.student-profile h2,
+.student-profile h3 {
+  font-family: 'Sora', sans-serif;
 }
 
 .profile-header {
   display: flex;
   align-items: center;
-  gap: 20px;
-  margin-bottom: 30px;
+  gap: 18px;
+  margin-bottom: 20px;
 }
 
 .profile-header h1 {
   margin: 0;
-  font-size: 28px;
+  font-size: 27px;
   font-weight: 700;
-  color: #17324d;
+  color: var(--shb-navy-2);
 }
 
 .back-btn {
-  padding: 9px 16px;
-  background: #ffffff;
-  color: #123b63;
-  border: 1px solid #d8e2ec;
-  border-radius: 8px;
+  padding: 10px 18px;
+  background: var(--shb-card);
+  color: var(--shb-navy-2);
+  border: 1px solid var(--shb-border);
+  border-radius: 10px;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -33,24 +62,36 @@
 }
 
 .back-btn:hover {
-  background: #f3f7fb;
+  background: var(--shb-bg);
   border-color: #b9cadb;
 }
 
-/* Summary (read-only data) */
+.student-profile::before {
+  content: "";
+  display: block;
+  height: 112px;
+  margin: -18px -55px 20px;
+  background-image:
+    linear-gradient(120deg, rgba(16, 27, 52, 0.94), rgba(23, 59, 199, 0.72), rgba(36, 84, 255, 0.48)),
+    url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=60");
+  background-size: cover;
+  background-position: center;
+}
 
 .profile-summary {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 32px;
 
-  background: #ffffff;
-  border: 1px solid #e5ebf2;
-  border-radius: 16px;
+  background: var(--shb-card);
+  border: 1px solid var(--shb-border);
+  border-radius: 14px;
   padding: 24px 28px;
+  margin-top: -64px;
   margin-bottom: 30px;
 
-  box-shadow: 0 5px 20px rgba(20, 40, 60, 0.06);
+  box-shadow: 0 12px 28px rgba(16, 27, 52, 0.07);
 }
 
 .summary-grid {
@@ -66,16 +107,18 @@
 }
 
 .profile-avatar {
-  width: 88px;
-  height: 88px;
+  width: 96px;
+  height: 96px;
   border-radius: 50%;
-  background: #eef2f7;
-  border: 2px solid #d8e2ec;
+  background: var(--shb-bg);
+  border: 3px solid #ffffff;
+  outline: 2px solid var(--shb-border);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   cursor: pointer;
+  box-shadow: 0 12px 28px rgba(16, 27, 52, 0.07);
 }
 
 .profile-avatar svg {
@@ -93,11 +136,11 @@
   position: absolute;
   bottom: 0;
   right: 0;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   border: 2px solid #ffffff;
-  background: #123b63;
+  background: var(--shb-blue);
   color: #ffffff;
   font-size: 16px;
   line-height: 1;
@@ -110,7 +153,7 @@
 }
 
 .avatar-add-btn:hover {
-  background: #1e5a8a;
+  background: var(--shb-blue-dark);
 }
 
 .avatar-add-btn:disabled {
@@ -125,19 +168,18 @@
 }
 
 .summary-label {
-  font-size: 13px;
-  color: #68798a;
+  font-size: 12px;
+  color: var(--shb-text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.6px;
+  font-weight: 600;
 }
 
 .summary-value {
   font-size: 16px;
-  font-weight: 600;
-  color: #17324d;
+  font-weight: 700;
+  color: var(--shb-navy-2);
 }
-
-/* My CV card */
 
 .profile-cv-card {
   display: flex;
@@ -145,44 +187,67 @@
   justify-content: space-between;
   gap: 20px;
 
-  background: #ffffff;
-  border: 1px solid #e5ebf2;
-  border-left: 4px solid #123b63;
-  border-radius: 16px;
-  padding: 22px 28px;
+  background: var(--shb-card);
+  border: 1px solid var(--shb-border);
+  border-left: 4px solid var(--shb-blue);
+  border-radius: 14px;
+  padding: 24px 28px;
   margin-bottom: 30px;
 
-  box-shadow: 0 5px 20px rgba(20, 40, 60, 0.06);
+  box-shadow: 0 12px 28px rgba(16, 27, 52, 0.07);
+}
+
+.profile-cv-text {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.profile-cv-text::before {
+  content: "";
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(140deg, var(--shb-blue), var(--shb-blue-dark));
+  background-image:
+    linear-gradient(140deg, var(--shb-blue), var(--shb-blue-dark)),
+    url("https://img.icons8.com/ios-filled/50/ffffff/resume.png");
+  background-blend-mode: normal;
+  background-size: cover, 22px 22px;
+  background-repeat: no-repeat, no-repeat;
+  background-position: center, center;
 }
 
 .profile-cv-text h2 {
   margin: 0 0 6px;
   font-size: 18px;
-  color: #17324d;
+  color: var(--shb-navy-2);
 }
 
 .profile-cv-text p {
   margin: 0;
   font-size: 13.5px;
-  color: #68798a;
+  color: var(--shb-text-muted);
   max-width: 480px;
 }
 
 .profile-cv-btn {
   flex-shrink: 0;
-  padding: 11px 20px;
+  padding: 12px 22px;
   border: none;
-  border-radius: 8px;
-  background: #123b63;
+  border-radius: 999px;
+  background: var(--shb-navy);
   color: #ffffff;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
-  transition: background 0.2s ease;
+  transition: background 0.2s ease, transform 0.15s ease;
 }
 
 .profile-cv-btn:hover {
-  background: #1e5a8a;
+  background: var(--shb-blue-dark);
+  transform: translateY(-2px);
 }
 
 @media (max-width: 600px) {
@@ -195,23 +260,20 @@
   }
 }
 
-/* Skill Assessment Scores — read-only, filled in from the Skill
-   Assessment section (see StudentProfile.jsx / companySkillService.js) */
-
 .profile-skill-scores-card {
-  background: #ffffff;
-  border: 1px solid #e5ebf2;
+  background: var(--shb-card);
+  border: 1px solid var(--shb-border);
   border-left: 4px solid #6c5ce7;
-  border-radius: 16px;
-  padding: 22px 28px;
+  border-radius: 14px;
+  padding: 24px 28px;
   margin-bottom: 30px;
-  box-shadow: 0 5px 20px rgba(20, 40, 60, 0.06);
+  box-shadow: 0 12px 28px rgba(16, 27, 52, 0.07);
 }
 
 .profile-skill-scores-card h2 {
   margin: 0 0 4px;
   font-size: 18px;
-  color: #17324d;
+  color: var(--shb-navy-2);
 }
 
 .skill-score-list {
@@ -226,21 +288,21 @@
   grid-template-columns: 1fr 1fr auto;
   align-items: center;
   gap: 12px;
-  padding: 10px 12px;
-  background: #f4f7fb;
-  border-radius: 8px;
+  padding: 12px 14px;
+  background: var(--shb-bg);
+  border-radius: 10px;
 }
 
 .skill-score-name {
   font-size: 13px;
   font-weight: 700;
-  color: #17324d;
+  color: var(--shb-navy-2);
   text-transform: capitalize;
 }
 
 .skill-score-company {
   font-size: 12px;
-  color: #68798a;
+  color: var(--shb-text-muted);
 }
 
 .skill-score-value {
@@ -257,20 +319,18 @@
   color: #b91c1c;
 }
 
-/* Edit form */
-
 .profile-edit-form {
-  background: #ffffff;
-  border: 1px solid #e5ebf2;
-  border-radius: 16px;
-  padding: 28px 32px;
-  box-shadow: 0 5px 20px rgba(20, 40, 60, 0.06);
+  background: var(--shb-card);
+  border: 1px solid var(--shb-border);
+  border-radius: 14px;
+  padding: 30px 32px;
+  box-shadow: 0 12px 28px rgba(16, 27, 52, 0.07);
 }
 
 .profile-edit-form h2 {
   margin: 0 0 22px;
   font-size: 20px;
-  color: #17324d;
+  color: var(--shb-navy-2);
 }
 
 .profile-form-grid {
@@ -291,60 +351,63 @@
 
 .form-group label {
   margin-bottom: 7px;
-  font-size: 14px;
-  font-weight: 500;
-  color: #374151;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--shb-navy-2);
 }
 
 .form-group input,
 .form-group select {
-  padding: 11px 12px;
-  border: 1px solid #d1d5db;
-  border-radius: 7px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--shb-border);
+  border-radius: 10px;
   font-size: 14px;
-  color: #1f2937;
+  color: var(--shb-text);
   outline: none;
   transition: all 0.2s ease;
-  background-color: #d8e2ec;
+  background-color: #ffffff;
 }
 
 .form-group input:focus,
 .form-group select:focus {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(241, 242, 244, 0.1);
+  border-color: var(--shb-blue);
+  box-shadow: 0 0 0 3px rgba(36, 84, 255, 0.12);
 }
 
 .field-hint {
   margin-top: 6px;
   font-size: 12px;
-  color: #6b7280;
+  color: var(--shb-text-muted);
 }
 
 .profile-save-btn {
-  padding: 12px 24px;
+  padding: 13px 26px;
   border: none;
-  border-radius: 7px;
-  background: #123b63;
+  border-radius: 999px;
+  background: var(--shb-navy);
   color: #ffffff;
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .profile-save-btn:hover {
-  background: #1e5a8a;
+  background: var(--shb-blue-dark);
+  transform: translateY(-2px);
 }
 
 @media (max-width: 900px) {
-  .student-profile { padding: 35px 30px; }
-  .profile-summary { flex-direction: column; align-items: flex-start; }
+  .student-profile { padding: 18px 30px 35px; }
+  .student-profile::before { margin: -18px -30px 20px; }
+  .profile-summary { flex-direction: column; align-items: flex-start; margin-top: -60px; }
   .summary-grid { grid-template-columns: repeat(2, 1fr); width: 100%; }
   .profile-form-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 480px) {
-  .student-profile { padding: 20px 15px; }
-  .profile-summary { padding: 20px; }
+  .student-profile { padding: 15px 15px 25px; }
+  .student-profile::before { margin: -15px -15px 18px; height: 92px; }
+  .profile-summary { padding: 20px; margin-top: -50px; }
   .summary-grid { grid-template-columns: 1fr; }
 }

@@ -22,9 +22,24 @@
   margin-bottom: 12px;
 }
 
-.sidebar-logo-icon { width: 34px; height: 34px; object-fit: contain; }
 .sidebar-logo-title { font-size: 16px; font-weight: 700; }
 .sidebar-logo-subtitle { font-size: 12px; color: rgba(255,255,255,.6); }
+
+/* Logo badge — same pattern as the admin sidebar's badge, colored with the
+   company portal's own teal accent so both portals stay visually related. */
+.sidebar-logo-badge {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #14b8a6, #0d9488);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 16px;
+  color: #fff;
+}
 
 .company-sidebar-nav {
   flex: 1;
@@ -50,8 +65,6 @@
   border-top: 1px solid rgba(255,255,255,.08);
 }
 
-.sidebar-link img,
-.sidebar-footer-link img { width: 18px; height: 18px; object-fit: contain; }
 .sidebar-link:hover,
 .sidebar-footer-link:hover { background: rgba(255,255,255,.06); }
 .sidebar-link.active,

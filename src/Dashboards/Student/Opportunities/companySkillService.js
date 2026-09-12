@@ -1,30 +1,12 @@
 // Company-wise Skill Assessment flow.
-//
-// This reuses the same reusable question banks a company builds up at
-// skillAssessments/{companyId}/{skill} (see Company/skillAssessmentService.js)
-// but lets a student browse them directly by company, independent of
-// applying to a specific job/internship/course.
-//
-// Results are stored separately from the apply-time gate
-// (assessmentAttempts/{studentId}/{opportunityId} in opportunityService.js),
-// keyed by company + skill instead of by a specific posting:
-//   companySkillAttempts/{studentId}/{companyId}/{skill}
-
 import { ref, onValue, set, serverTimestamp } from "firebase/database";
 import { db } from "../../../firebase";
 
-// Every company's saved question banks, e.g.
-// { CMP00001: { react: { skill, passPercent, questions }, sql: {...} }, ... }
-//
-// NOTE: this reads the whole skillAssessments tree, not one company's
-// slice of it — a student needs to see assessments across every company.
-// If your database rules only grant read access per-company (e.g.
-// ".read": "auth.uid === $companyId"), this call will silently come back
-// empty for a logged-in student. The error callback below logs that case
-// instead of failing silently, so check the console if cards aren't
-// showing up.
 export function listenToAllSkillAssessments(onChange) {
-  const libraryRef = ref(db, "skillAssessments");
+  // Reads the same bank the company side actually writes to when
+  // building MCQs in PostOpportunityWizard / AssessmentBank.
+  // ("skillAssessments" is a separate, unused path — see skillAssessmentService.js.)
+  const libraryRef = ref(db, "companyAssessments");
   const unsubscribe = onValue(
     libraryRef,
     (snapshot) => {
@@ -38,8 +20,7 @@ export function listenToAllSkillAssessments(onChange) {
   return unsubscribe;
 }
 
-// This student's past company-skill attempts, e.g.
-// { CMP00001: { react: { percent, passed, ... } } }
+// student's past company-skill attempts
 export function listenToCompanySkillAttempts(studentId, onChange) {
   if (!studentId) {
     onChange({});
@@ -60,9 +41,6 @@ export function listenToCompanySkillAttempts(studentId, onChange) {
   return unsubscribe;
 }
 
-// Skills the student has on their profile that this company has also
-// written an assessment for (case-insensitive; both sides already store
-// skills lowercase, but this is defensive either way).
 export function getMatchedSkills(companyBank, studentSkills) {
   if (!companyBank || !studentSkills || studentSkills.length === 0) return [];
   const lowerStudentSkills = studentSkills.map((s) => String(s).trim().toLowerCase());
@@ -74,9 +52,6 @@ export function getMatchedSkills(companyBank, studentSkills) {
   );
 }
 
-// Shapes one skill's saved bank like an opportunity's `assessment` field,
-// so it can go straight into opportunityService's pickAssessmentQuestions
-// / computeAssessmentResult without duplicating that logic.
 export function buildAssessmentForSkill(entry, skill) {
   return {
     questions: { [skill]: entry.questions || [] },

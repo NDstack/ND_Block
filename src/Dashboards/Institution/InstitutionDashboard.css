@@ -7,12 +7,14 @@
 .institution-sidebar {
   width: 72px;
   flex: 0 0 72px;
-  background: #123b63;
-  color: #fff;
-  padding: 18px 10px;
-  box-sizing: border-box;
-  transition: width 0.2s ease, flex-basis 0.2s ease;
   position: relative;
+  background: #0f2942;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 0;
+  box-sizing: border-box;
+  transition: width 0.22s ease, flex-basis 0.22s ease;
 }
 
 .sidebar-expanded .institution-sidebar {
@@ -20,48 +22,111 @@
   flex-basis: 245px;
 }
 
-.institution-sidebar-toggle {
-  position: absolute;
-  right: -12px;
-  top: 18px;
-  border: 0;
-  border-radius: 50%;
-  width: 28px;
-  height: 28px;
-  background: #fff;
-  color: #123b63;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
-  cursor: pointer;
-}
+/* ---------- Logo ---------- */
 
-.institution-sidebar-title {
-  font-weight: 800;
-  font-size: 15px;
-  letter-spacing: 0.3px;
-  padding: 12px 8px 22px;
-  white-space: nowrap;
-  overflow: hidden;
-}
-
-.institution-sidebar-link {
+.institution-sidebar .company-sidebar-logo {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 13px 12px;
-  margin: 5px 0;
-  border-radius: 9px;
+  padding: 0 22px 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 12px;
+}
+
+.sidebar-collapsed .institution-sidebar .company-sidebar-logo {
+  justify-content: center;
+  padding: 0 0 22px;
+}
+
+.sidebar-logo-badge {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2f7dc9, #123b63);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 16px;
+  color: #fff;
+}
+
+.sidebar-logo-title {
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px;
+}
+
+.sidebar-logo-subtitle {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ---------- Nav links ---------- */
+
+.institution-sidebar .company-sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.institution-sidebar .sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 22px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.75);
   cursor: pointer;
   white-space: nowrap;
   overflow: hidden;
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.85);
-  transition: background 0.15s ease;
 }
 
-.institution-sidebar-link:hover,
-.institution-sidebar-link.active {
-  background: rgba(255, 255, 255, 0.14);
+.institution-sidebar .sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.institution-sidebar .sidebar-link.active {
+  background: #1e5a8a;
   color: #fff;
+}
+
+.sidebar-collapsed .institution-sidebar .sidebar-link {
+  justify-content: center;
+  padding: 11px 0;
+}
+
+/* ---------- Toggle button ---------- */
+
+.institution-sidebar-toggle {
+  position: absolute;
+  top: 18px;
+  right: -12px;
+  width: 26px;
+  height: 26px;
+  border: 2px solid #f4f7fb;
+  border-radius: 50%;
+  background: #1e5a8a;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.institution-sidebar-toggle:hover {
+  background: #164a72;
+}
+
+.rotate-180 {
+  transform: rotate(180deg);
 }
 
 .institution-main {

@@ -3,6 +3,16 @@ import { useEffect, useMemo, useState } from "react";
 import { onValue, ref } from "firebase/database";
 import { db } from "../../firebase";
 import InstitutionExcelUploader from "../../ExcelUpload/InstitutionExcelUploader";
+import {
+  IconChevron,
+  IconDashboard,
+  IconUploadStudents,
+  IconUploadAcademicians,
+  IconStudents,
+  IconAcademicians,
+  IconApplications,
+  IconAnalytics,
+} from "./institutionIcons";
 
 const formatDate = (value) => {
   if (!value) return "—";
@@ -177,15 +187,54 @@ export default function InstitutionDashboard({ institutionData, view: viewProp, 
   return (
     <div className={`institution-portal ${sidebarExpanded ? "sidebar-expanded" : "sidebar-collapsed"}`}>
       <aside className="institution-sidebar">
-        <button className="institution-sidebar-toggle" onClick={() => setSidebarExpanded((v) => !v)}>{sidebarExpanded ? "‹" : "›"}</button>
-        <div className="institution-sidebar-title">{sidebarExpanded ? institutionName : "I"}</div>
-        <div className={`institution-sidebar-link ${view === "dashboard" ? "active" : ""}`} onClick={() => setView("dashboard")}>⌂ {sidebarExpanded && <span>Dashboard</span>}</div>
-        <div className={`institution-sidebar-link ${view === "uploadStudents" ? "active" : ""}`} onClick={() => setView("uploadStudents")}>＋ {sidebarExpanded && <span>Upload Students</span>}</div>
-        <div className={`institution-sidebar-link ${view === "uploadAcademicians" ? "active" : ""}`} onClick={() => setView("uploadAcademicians")}>＋ {sidebarExpanded && <span>Upload Academicians</span>}</div>
-        <div className={`institution-sidebar-link ${view === "students" ? "active" : ""}`} onClick={() => setView("students")}>👥 {sidebarExpanded && <span>Students</span>}</div>
-        <div className={`institution-sidebar-link ${view === "academicians" ? "active" : ""}`} onClick={() => setView("academicians")}>🎓 {sidebarExpanded && <span>Academicians</span>}</div>
-        <div className={`institution-sidebar-link ${view === "applications" ? "active" : ""}`} onClick={() => setView("applications")}>📄 {sidebarExpanded && <span>Applications</span>}</div>
-        <div className={`institution-sidebar-link ${view === "analytics" ? "active" : ""}`} onClick={() => setView("analytics")}>▥ {sidebarExpanded && <span>Monitoring &amp; Analytics</span>}</div>
+        <button
+          className="institution-sidebar-toggle"
+          onClick={() => setSidebarExpanded((v) => !v)}
+          aria-label={sidebarExpanded ? "Collapse sidebar" : "Expand sidebar"}
+        >
+          <IconChevron size={16} className={sidebarExpanded ? "rotate-180" : ""} />
+        </button>
+
+        <div className="company-sidebar-logo">
+          <span className="sidebar-logo-badge">I</span>
+          {sidebarExpanded && (
+            <div>
+              <div className="sidebar-logo-title">{institutionName}</div>
+              <div className="sidebar-logo-subtitle">Institution Portal</div>
+            </div>
+          )}
+        </div>
+
+        <nav className="company-sidebar-nav">
+          <div className={`sidebar-link ${view === "dashboard" ? "active" : ""}`} onClick={() => setView("dashboard")}>
+            <IconDashboard size={18} />
+            {sidebarExpanded && <span>Dashboard</span>}
+          </div>
+          <div className={`sidebar-link ${view === "uploadStudents" ? "active" : ""}`} onClick={() => setView("uploadStudents")}>
+            <IconUploadStudents size={18} />
+            {sidebarExpanded && <span>Upload Students</span>}
+          </div>
+          <div className={`sidebar-link ${view === "uploadAcademicians" ? "active" : ""}`} onClick={() => setView("uploadAcademicians")}>
+            <IconUploadAcademicians size={18} />
+            {sidebarExpanded && <span>Upload Academicians</span>}
+          </div>
+          <div className={`sidebar-link ${view === "students" ? "active" : ""}`} onClick={() => setView("students")}>
+            <IconStudents size={18} />
+            {sidebarExpanded && <span>Students</span>}
+          </div>
+          <div className={`sidebar-link ${view === "academicians" ? "active" : ""}`} onClick={() => setView("academicians")}>
+            <IconAcademicians size={18} />
+            {sidebarExpanded && <span>Academicians</span>}
+          </div>
+          <div className={`sidebar-link ${view === "applications" ? "active" : ""}`} onClick={() => setView("applications")}>
+            <IconApplications size={18} />
+            {sidebarExpanded && <span>Applications</span>}
+          </div>
+          <div className={`sidebar-link ${view === "analytics" ? "active" : ""}`} onClick={() => setView("analytics")}>
+            <IconAnalytics size={18} />
+            {sidebarExpanded && <span>Monitoring &amp; Analytics</span>}
+          </div>
+        </nav>
       </aside>
       <main className="institution-main">{renderContent()}</main>
     </div>

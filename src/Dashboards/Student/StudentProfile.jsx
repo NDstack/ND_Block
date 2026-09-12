@@ -40,8 +40,6 @@ export default function StudentProfile({ studentData, onBack, onOpenCV }) {
 
   const [saving, setSaving] = useState(false);
 
-  // Read-only: every skill-assessment score this student has earned across
-  // all companies, from the Skill Assessment section on the dashboard.
   const [companySkillAttempts, setCompanySkillAttempts] = useState({});
   useEffect(() => {
     const unsubscribe = listenToCompanySkillAttempts(studentData?.appId, setCompanySkillAttempts);
@@ -105,9 +103,7 @@ export default function StudentProfile({ studentData, onBack, onOpenCV }) {
           uploadErrors.push("resume");
         }
       }
-
-      // Keep users/{appId} and students/{appId} in sync,
-      // same dual-write pattern used during registration.
+      
       await update(ref(db, `users/${studentData.appId}`), updatedFields);
       await update(ref(db, `students/${studentData.appId}`), updatedFields);
 

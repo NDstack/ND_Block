@@ -1,0 +1,132 @@
+/* Admin sidebar — same collapsible layout as the Company sidebar, with an
+   indigo accent (instead of teal) so the admin panel reads as distinct from
+   the Company/Student/Academician portals while staying visually related. */
+
+.admin-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  position: relative;
+  background: #0f2942;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 0;
+  transition: width 0.22s ease;
+}
+
+.sidebar-collapsed .admin-sidebar { width: 72px; }
+.sidebar-expanded .admin-sidebar { width: 260px; }
+
+.admin-sidebar .company-sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 22px 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 12px;
+}
+
+.sidebar-logo-badge {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6366f1, #4338ca);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 16px;
+  color: #fff;
+}
+
+.sidebar-logo-title { font-size: 16px; font-weight: 700; }
+.sidebar-logo-subtitle { font-size: 12px; color: rgba(255, 255, 255, 0.6); }
+
+.admin-sidebar .company-sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.admin-sidebar .sidebar-link,
+.admin-sidebar .sidebar-footer-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.75);
+  cursor: pointer;
+  position: relative;
+}
+
+.admin-sidebar .sidebar-link { padding: 11px 22px; }
+.admin-sidebar .sidebar-footer-link {
+  padding: 14px 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.admin-sidebar .sidebar-link:hover,
+.admin-sidebar .sidebar-footer-link:hover { background: rgba(255, 255, 255, 0.06); }
+
+.admin-sidebar .sidebar-link.active,
+.admin-sidebar .sidebar-footer-link.active {
+  background: #4f46e5;
+  color: #fff;
+}
+
+.admin-sidebar .sidebar-link-disabled { opacity: 0.45; cursor: default; }
+.admin-sidebar .sidebar-link-disabled:hover { background: none; }
+
+.sidebar-badge {
+  margin-left: auto;
+  background: #f59e0b;
+  color: #111827;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  padding: 3px 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.sidebar-collapsed .admin-sidebar .company-sidebar-logo {
+  justify-content: center;
+  padding: 0 0 22px;
+}
+
+.sidebar-collapsed .admin-sidebar .sidebar-link,
+.sidebar-collapsed .admin-sidebar .sidebar-footer-link {
+  justify-content: center;
+  padding: 11px 0;
+}
+
+.sidebar-collapsed .admin-sidebar .sidebar-badge {
+  position: absolute;
+  top: 4px;
+  right: 10px;
+  margin-left: 0;
+}
+
+.admin-sidebar-toggle {
+  position: absolute;
+  top: 18px;
+  right: -12px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #4f46e5;
+  color: #fff;
+  border: 2px solid #f4f7fb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.admin-sidebar-toggle:hover { background: #4338ca; }
+
+.rotate-180 { transform: rotate(180deg); }

@@ -1,4 +1,17 @@
-const ICONS = "/assets/company-icons";
+import {
+  IconDashboard,
+  IconOpportunities,
+  IconPostedOpportunities,
+  IconApplicants,
+  IconAcademicians,
+  IconHandshake,
+  IconHiredCandidates,
+  IconFired,
+  IconUniversityCollab,
+  IconReports,
+  IconNotifications,
+  IconCompanyProfile,
+} from "./companyIcons";
 
 export default function CompanySidebar({
   view,
@@ -34,11 +47,7 @@ export default function CompanySidebar({
       </button>
 
       <div className="company-sidebar-logo">
-        <img
-          src={`${ICONS}/logo-building.png`}
-          alt=""
-          className="sidebar-logo-icon"
-        />
+        <span className="sidebar-logo-badge">A</span>
         {sidebarExpanded && (
           <div>
             <div className="sidebar-logo-title">Academia</div>
@@ -52,7 +61,7 @@ export default function CompanySidebar({
           className={`sidebar-link ${view === "dashboard" ? "active" : ""}`}
           onClick={() => setView("dashboard")}
         >
-          <img src={`${ICONS}/nav-dashboard.png`} alt="" />
+          <IconDashboard size={18} />
           {sidebarExpanded && <span>Dashboard</span>}
         </div>
 
@@ -60,7 +69,7 @@ export default function CompanySidebar({
           className="sidebar-link"
           onClick={() => setOpportunitiesOpen((prev) => !prev)}
         >
-          <img src={`${ICONS}/nav-opportunities.png`} alt="" />
+          <IconOpportunities size={18} />
           {sidebarExpanded && <span>Opportunities</span>}
           {sidebarExpanded && (
             <svg
@@ -108,7 +117,7 @@ export default function CompanySidebar({
           className={`sidebar-link ${view === "myOpportunities" ? "active" : ""}`}
           onClick={() => setView("myOpportunities")}
         >
-          <img src={`${ICONS}/nav-research.png`} alt="" />
+          <IconPostedOpportunities size={18} />
           {sidebarExpanded && <span>Your Posted Opportunities</span>}
         </div>
 
@@ -116,7 +125,7 @@ export default function CompanySidebar({
           className={`sidebar-link ${view === "studentApplications" ? "active" : ""}`}
           onClick={() => setView("studentApplications")}
         >
-          <img src={`${ICONS}/nav-applicants.png`} alt="" />
+          <IconApplicants size={18} />
           {sidebarExpanded && <span>Student Applications</span>}
         </div>
 
@@ -124,7 +133,7 @@ export default function CompanySidebar({
           className={`sidebar-link ${view === "academicianApplications" ? "active" : ""}`}
           onClick={() => setView("academicianApplications")}
         >
-          <img src={`${ICONS}/nav-academicians.png`} alt="" />
+          <IconAcademicians size={18} />
           {sidebarExpanded && <span>Academician Applications</span>}
         </div>
 
@@ -132,7 +141,7 @@ export default function CompanySidebar({
           className={`sidebar-link ${view === "hiring" ? "active" : ""}`}
           onClick={() => setView("hiring")}
         >
-          <img src={`${ICONS}/nav-applicants.png`} alt="" />
+          <IconHandshake size={18} />
           {sidebarExpanded && <span>Hiring</span>}
         </div>
 
@@ -140,7 +149,7 @@ export default function CompanySidebar({
           className={`sidebar-link ${view === "hiredCandidates" ? "active" : ""}`}
           onClick={() => setView("hiredCandidates")}
         >
-          <img src={`${ICONS}/nav-hired-candidates.png`} alt="" />
+          <IconHiredCandidates size={18} />
           {sidebarExpanded && <span>Hired Candidates</span>}
         </div>
 
@@ -148,20 +157,20 @@ export default function CompanySidebar({
           className={`sidebar-link ${view === "fired" ? "active" : ""}`}
           onClick={() => setView("fired")}
         >
-          <img src={`${ICONS}/nav-hired-candidates.png`} alt="" />
+          <IconFired size={18} />
           {sidebarExpanded && <span>Fired</span>}
         </div>
 
         <div className="sidebar-link sidebar-link-disabled">
-          <img src={`${ICONS}/nav-university-collaboration.png`} alt="" />
+          <IconUniversityCollab size={18} />
           {sidebarExpanded && <span>University Collaboration</span>}
         </div>
         <div className="sidebar-link sidebar-link-disabled">
-          <img src={`${ICONS}/nav-reports.png`} alt="" />
+          <IconReports size={18} />
           {sidebarExpanded && <span>Reports</span>}
         </div>
         <div className="sidebar-link sidebar-link-disabled">
-          <img src={`${ICONS}/nav-notifications.png`} alt="" />
+          <IconNotifications size={18} />
           {sidebarExpanded && <span>Notifications</span>}
         </div>
       </nav>
@@ -170,7 +179,7 @@ export default function CompanySidebar({
         className={`sidebar-footer-link ${view === "profile" ? "active" : ""}`}
         onClick={() => setView("profile")}
       >
-        <img src={`${ICONS}/nav-company-profile.png`} alt="" />
+        <IconCompanyProfile size={18} />
         {sidebarExpanded && <span>Company Profile</span>}
       </div>
     </aside>

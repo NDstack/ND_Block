@@ -10,13 +10,21 @@
 }
 
 /* NAVIGATION BAR */
-
 .navbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
   padding: 10px;
+  background: linear-gradient(
+  120deg,
+  #FFFFFF 0%,
+  #FEFFFF 20%,
+  #F9FCFF 40%,
+  #F3F9FF 60%,
+  #EBF6FF 80%,
+  #E3F3FF 100%
+);
 }
 
 .navbar-brand {
@@ -357,8 +365,13 @@
 
 .app-footer {
   width: 100%;
-  background: #123b63;
-  color: rgba(255, 255, 255, 0.85);
+  background: linear-gradient(
+    120deg,
+    rgba(2, 55, 112, 0.94) 20%,
+    rgba(7, 79, 157, 0.94) 40%,
+    rgba(7, 79, 157, 0.94) 100%
+  );
+  color: rgba(4, 4, 4, 0.85);
   box-sizing: border-box;
   margin-top: auto;
 }

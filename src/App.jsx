@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import "@coreui/coreui/dist/css/coreui.min.css";
 import { onAuthStateChanged } from "firebase/auth";
-import { ref, get } from "firebase/database";
+import { ref, onValue } from "firebase/database";
 import { auth, db } from "./firebase";
 
 import AuthPanel from "./AuthenticationPanel";
@@ -13,86 +13,91 @@ import AdminDashboard from "./Dashboards/Admin/AdminDashboard";
 import InstitutionDashboard from "./Dashboards/Institution/InstitutionDashboard";
 import "./App.css";
 
+import logoImg from "./assets/TalentraLogo.png"
+
 export default function App() {
   const [loggedInRole, setLoggedInRole] = useState(null);
-  const [loggedInUser, setLoggedInUser] = useState(null);
+  const [loggedInAppId, setLoggedInAppId] = useState(null);
+  const [baseUserData, setBaseUserData] = useState(null);
+  const [academicianExtra, setAcademicianExtra] = useState(null);
   const [studentView, setStudentView] = useState("dashboard");
   const [academicianView, setAcademicianView] = useState("dashboard");
   const [companyView, setCompanyView] = useState("dashboard");
+  const [adminView, setAdminView] = useState("dashboard");
   const [institutionView, setInstitutionView] = useState("dashboard");
   const [checkingSession, setCheckingSession] = useState(true);
 
+  const loggedInUser = baseUserData
+    ? { ...baseUserData, ...(academicianExtra || {}) }
+    : null;
+
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
+    const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
       const savedAppId = localStorage.getItem("appId");
       const savedRole = localStorage.getItem("role");
 
       if (!firebaseUser || !savedAppId || !savedRole) {
         setLoggedInRole(null);
-        setLoggedInUser(null);
+        setLoggedInAppId(null);
         setCheckingSession(false);
         return;
       }
-
-      try {
-        const userSnapshot = await get(
-          ref(db, `users/${savedAppId}`)
-        );
-
-        if (userSnapshot.exists()) {
-          let userData = userSnapshot.val();
-
-          if (savedRole === "academician") {
-            const academicianSnapshot = await get(
-              ref(db, `academicians/${savedAppId}`)
-            );
-
-            if (academicianSnapshot.exists()) {
-              userData = {
-                ...userData,
-                ...academicianSnapshot.val(),
-              };
-            }
-          }
-
-          setLoggedInRole(savedRole);
-          setLoggedInUser(userData);
-        }
-      } catch (error) {
-        console.error("Session Error:", error);
-      }
-
-      setCheckingSession(false);
+      setLoggedInRole(savedRole);
+      setLoggedInAppId(savedAppId);
     });
 
     return () => unsubscribe();
   }, []);
 
-  const handleLoginSuccess = async (role, userData) => {
-    let updatedUserData = userData;
-
-    if (role === "academician" && userData?.appId) {
-      try {
-        const academicianSnapshot = await get(
-          ref(db, `academicians/${userData.appId}`)
-        );
-
-        if (academicianSnapshot.exists()) {
-          updatedUserData = {
-            ...userData,
-            ...academicianSnapshot.val(),
-          };
-        }
-      } catch (error) {
-        console.error("Academician Data Error:", error);
-      }
+  useEffect(() => {
+    if (!loggedInAppId) {
+      setBaseUserData(null);
+      setCheckingSession(false);
+      return;
     }
 
-    setLoggedInRole(role);
-    setLoggedInUser(updatedUserData);
+    const unsubscribe = onValue(
+      ref(db, `users/${loggedInAppId}`),
+      (snapshot) => {
+        setBaseUserData(snapshot.exists() ? snapshot.val() : null);
+        setCheckingSession(false);
+      },
+      (error) => {
+        console.error("User data listener error:", error);
+        setCheckingSession(false);
+      }
+    );
 
-    if (updatedUserData?.appId) {
-      localStorage.setItem("appId", updatedUserData.appId);
+    return () => unsubscribe();
+  }, [loggedInAppId]);
+
+  useEffect(() => {
+    if (!loggedInAppId || loggedInRole !== "academician") {
+      setAcademicianExtra(null);
+      return;
+    }
+
+    const unsubscribe = onValue(
+      ref(db, `academicians/${loggedInAppId}`),
+      (snapshot) => {
+        setAcademicianExtra(snapshot.exists() ? snapshot.val() : null);
+      },
+      (error) => {
+        console.error("Academician data listener error:", error);
+      }
+    );
+
+    return () => unsubscribe();
+  }, [loggedInAppId, loggedInRole]);
+
+  const handleLoginSuccess = (role, userData) => {
+    const appId = userData?.appId || null;
+
+    setLoggedInRole(role);
+    setLoggedInAppId(appId);
+
+    if (appId) {
+      localStorage.setItem("appId", appId);
       localStorage.setItem("role", role);
     }
 
@@ -104,7 +109,9 @@ export default function App() {
 
   const handleLogout = () => {
     setLoggedInRole(null);
-    setLoggedInUser(null);
+    setLoggedInAppId(null);
+    setBaseUserData(null);
+    setAcademicianExtra(null);
     setStudentView("dashboard");
     setAcademicianView("dashboard");
     setCompanyView("dashboard");
@@ -146,8 +153,6 @@ export default function App() {
     }
   };
 
-  // "My Applications" in the account dropdown: jump to the dashboard and
-  // scroll straight to the Applications row.
   const handleViewApplications = () => {
     if (loggedInRole !== "student") return;
     setStudentView("dashboard");
@@ -162,8 +167,7 @@ export default function App() {
     <div className="app">
       <nav className="navbar">
         <div className="navbar-brand">
-          <span className="navbar-logo">T</span>
-          <span className="navbar-title">ALENTRA</span>
+          <img style={{height:"60px",width:"140px"}} src={logoImg} alt="errorLogo" />
         </div>
 
         {loggedInRole && (
@@ -270,6 +274,23 @@ export default function App() {
               </>
             )}
 
+            {loggedInRole === "admin" && (
+              <>
+                <button className={`nav-link ${adminView === "dashboard" ? "active" : ""}`} onClick={() => setAdminView("dashboard")}>
+                  Dashboard
+                </button>
+                <button className={`nav-link ${adminView === "students" ? "active" : ""}`} onClick={() => setAdminView("students")}>
+                  Students
+                </button>
+                <button className={`nav-link ${adminView === "academicians" ? "active" : ""}`} onClick={() => setAdminView("academicians")}>
+                  Academicians
+                </button>
+                <button className={`nav-link ${adminView === "institutions" ? "active" : ""}`} onClick={() => setAdminView("institutions")}>
+                  Institutions
+                </button>
+              </>
+            )}
+
             {loggedInRole === "company" && (
               <>
                 <button
@@ -354,7 +375,13 @@ export default function App() {
           />
         )}
 
-        {loggedInRole === "admin" && <AdminDashboard />}
+        {loggedInRole === "admin" && (
+          <AdminDashboard
+            adminData={loggedInUser}
+            view={adminView}
+            onViewChange={setAdminView}
+          />
+        )}
 
         {loggedInRole === "institution" && (
           <InstitutionDashboard
@@ -368,7 +395,7 @@ export default function App() {
       <footer className="app-footer">
         <div className="footer-top">
           <div className="footer-brand">
-            <div className="footer-title">EduSpark</div>
+            <div className="footer-title"><img style={{height:"60px",width:"140px"}} src={logoImg} alt="errorLogo" /></div>
             <p>
               Connecting students, academicians and industry through skill
               development, internships and placements.
@@ -408,7 +435,7 @@ export default function App() {
 
         <div className="footer-bottom">
           <span>
-            © {new Date().getFullYear()} EduSpark. All rights reserved.
+            © {new Date().getFullYear()} Talentra. All rights reserved.
           </span>
 
           <span className="footer-tagline">

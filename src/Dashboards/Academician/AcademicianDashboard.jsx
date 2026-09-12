@@ -13,6 +13,7 @@ const CATEGORY_CARDS = [
     icon: "🎓",
     desc: "Explore internship placements designed for teaching faculty.",
     types: ["facultyInternship"],
+    tint: "purple",
   },
   {
     section: "training",
@@ -20,6 +21,7 @@ const CATEGORY_CARDS = [
     icon: "🏭",
     desc: "Hands-on industrial exposure programs for faculty.",
     types: ["training"],
+    tint: "teal",
   },
   {
     section: "fdp",
@@ -27,6 +29,7 @@ const CATEGORY_CARDS = [
     icon: "📈",
     desc: "Faculty Development Programs to upskill and grow.",
     types: ["fdp"],
+    tint: "blue",
   },
   {
     section: "consultancy",
@@ -34,6 +37,7 @@ const CATEGORY_CARDS = [
     icon: "🧭",
     desc: "Paid consultancy assignments for domain experts.",
     types: ["consultancy"],
+    tint: "orange",
   },
   {
     section: "research",
@@ -41,6 +45,7 @@ const CATEGORY_CARDS = [
     icon: "🔬",
     desc: "Joint research projects with industry partners.",
     types: ["research"],
+    tint: "purple",
   },
   {
     section: "workshop",
@@ -48,6 +53,7 @@ const CATEGORY_CARDS = [
     icon: "🧑‍🏫",
     desc: "Workshops and academic events to attend or host.",
     types: ["workshop"],
+    tint: "teal",
   },
 ];
 
@@ -70,7 +76,9 @@ export default function AcademicianDashboard({ academicianData, view, onViewChan
         <>
           <section className="academic-home-banner">
             <div className="academic-home-text">
-              <h1>Welcome, {firstName}!</h1>
+              <h1>
+                Welcome, <span>{firstName}!</span>
+              </h1>
 
               <p>
                 Explore faculty internships, industrial training, FDPs,
@@ -78,23 +86,39 @@ export default function AcademicianDashboard({ academicianData, view, onViewChan
                 all posted by our industry and institutional partners.
               </p>
 
-              <div className="academic-home-actions">
-                <button onClick={() => onViewChange("profile")} className="academic-profile-btn">
-                  View Profile
-                </button>
-                <button
-                  onClick={() => onViewChange("myApplications")}
-                  className="academic-profile-btn academic-profile-btn-alt"
-                >
-                  My Applications
-                </button>
+              <button onClick={() => onViewChange("profile")} className="academic-cta-btn">
+                Go to Profile →
+              </button>
+            </div>
+          </section>
+
+          <section className="academic-quicklinks-row">
+            <div className="academic-quicklink-card" onClick={() => onViewChange("profile")}>
+              <div className="academic-quicklink-icon quicklink-purple">📄</div>
+              <div>
+                <h3>My Profile</h3>
+                <p>View and update your academic details</p>
               </div>
             </div>
 
-            <div className="academic-banner-box">
-              <span>Academician</span>
+            <div className="academic-quicklink-card" onClick={() => onViewChange("myApplications")}>
+              <div className="academic-quicklink-icon quicklink-teal">📋</div>
+              <div>
+                <h3>My Applications</h3>
+                <p>Track opportunities you've applied to</p>
+              </div>
+            </div>
+
+            <div className="academic-quicklink-card" onClick={() => onViewChange("dashboard")}>
+              <div className="academic-quicklink-icon quicklink-blue">⭐</div>
+              <div>
+                <h3>Recommended</h3>
+                <p>Top picks based on your profile</p>
+              </div>
             </div>
           </section>
+
+          <h2 className="academic-section-title">Browse Opportunities</h2>
 
           <section className="academic-feature-row">
             {CATEGORY_CARDS.map((card) => (
@@ -103,7 +127,7 @@ export default function AcademicianDashboard({ academicianData, view, onViewChan
                 className="academic-feature-card"
                 onClick={() => onViewChange(card.section)}
               >
-                <div className="academic-feature-icon">{card.icon}</div>
+                <div className={`academic-feature-icon tint-${card.tint}`}>{card.icon}</div>
                 <div>
                   <h3>{card.title}</h3>
                   <p>{card.desc}</p>
