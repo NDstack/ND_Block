@@ -24,7 +24,7 @@ export function AdminDashboardHeader({ adminName, connected, statCards }) {
       <section className="admin-banner">
         <div>
           <div className="admin-live-chip" title="Live database connection status">
-            {/* <span className={`live-dot ${connected ? "live-on" : "live-off"}`} /> */}
+            <span className={`live-dot ${connected ? "live-on" : "live-off"}`} />
             {connected ? "All systems operational" : "Reconnecting…"}
           </div>
           <h1>

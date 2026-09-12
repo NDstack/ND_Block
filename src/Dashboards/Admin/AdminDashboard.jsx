@@ -40,9 +40,6 @@ function formatDate(value) {
   });
 }
 
-// IDs are allocated sequentially (SID00001, ACD00001, COM00001…) so sorting
-// them in reverse gives us a reasonable "most recently registered" ordering
-// without needing a dedicated timestamp field on every user record.
 function byMostRecent(a, b) {
   return String(b.appId || b.id).localeCompare(String(a.appId || a.id));
 }

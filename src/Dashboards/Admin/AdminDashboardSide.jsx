@@ -96,7 +96,7 @@ export default function AdminDashboardSide({
           <IconApplications size={20} />
           <h2>User Base Breakdown</h2>
         </div>
-        {/* <div className="breakdown-bar">
+        <div className="breakdown-bar">
           {breakdown.map((b) => (
             <span
               key={b.key}
@@ -104,7 +104,7 @@ export default function AdminDashboardSide({
               title={`${b.label}: ${b.value}`}
             />
           ))}
-        </div> */}
+        </div>
         <ul className="breakdown-legend">
           {breakdown.map((b) => (
             <li key={b.key}>
